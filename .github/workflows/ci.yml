@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  run-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Oracle Database Free and MongoDB
+        run: |
+          chmod -R a+rwX .
+          docker run -d --name oracle -v "$PWD:/work" -w /work \
+            -e ORACLE_PASSWORD=ci -e APP_USER=rm -e APP_USER_PASSWORD=rm \
+            gvenzl/oracle-free:23-slim-faststart
+          docker run -d --name mongo -v "$PWD:/work" -w /work mongo:7
+          timeout 300 bash -c 'until docker logs oracle 2>&1 | grep -q "DATABASE IS READY TO USE"; do sleep 5; done'
+
+      - name: Run the SQL scripts
+        run: |
+          docker exec oracle sqlplus -s rm/rm@localhost/FREEPDB1 @run_all.sql | tee run.log
+          # Drops of objects that don't exist yet are expected on a fresh database.
+          if grep -E 'ORA-|SP2-|PLS-' run.log | grep -vE 'ORA-(00942|02289|02443)'; then
+            echo "::error::SQL errors in run.log"; exit 1
+          fi
+
+      - name: Export teams as JSON and check it matches data/teams.json
+        run: |
+          docker exec oracle sqlplus -s rm/rm@localhost/FREEPDB1 @export_teams.sql
+          python3 -m json.tool --indent 2 data/teams.raw.json > data/teams.json
+          rm data/teams.raw.json
+          git diff --exit-code data/teams.json
+
+      - name: Run the MongoDB script
+        run: |
+          timeout 60 bash -c 'until docker exec mongo mongosh --quiet --eval "db.runCommand({ping:1})" >/dev/null 2>&1; do sleep 2; done'
+          docker exec mongo mongosh --quiet T6-rm-mongo.mongodb.js | tee mongo.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-output
+          path: |
+            run.log
+            mongo.log
+            data/teams.json
