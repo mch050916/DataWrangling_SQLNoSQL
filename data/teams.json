@@ -1,0 +1,171 @@
+[
+  {
+    "_id": 1,
+    "carn_name": "RM Spring Series Clayton 2024",
+    "carn_date": "22-Sep-2024",
+    "team_name": "Speedsters",
+    "team_leader": {
+      "name": "James Wilson",
+      "phone": "0422100001",
+      "email": "james.wilson@email.com"
+    },
+    "team_no_of_members": 3,
+    "team_members": [
+      {
+        "competitor_name": "James Wilson",
+        "competitor_phone": "0422100001",
+        "event_type": "5 Km Run",
+        "entry_no": 1,
+        "starttime": "09:30:00",
+        "finishtime": "09:55:00",
+        "elapsedtime": "00:25:00"
+      },
+      {
+        "competitor_name": "Emma Thompson",
+        "competitor_phone": "0422100002",
+        "event_type": "5 Km Run",
+        "entry_no": 2,
+        "starttime": "09:30:00",
+        "finishtime": "09:58:00",
+        "elapsedtime": "00:28:00"
+      },
+      {
+        "competitor_name": "Liam Patel",
+        "competitor_phone": "0422100003",
+        "event_type": "5 Km Run",
+        "entry_no": 3,
+        "starttime": "09:30:00",
+        "finishtime": "10:00:00",
+        "elapsedtime": "00:30:00"
+      }
+    ]
+  },
+  {
+    "_id": 2,
+    "carn_name": "RM Spring Series Clayton 2024",
+    "carn_date": "22-Sep-2024",
+    "team_name": "Trailblazers",
+    "team_leader": {
+      "name": "Noah Davis",
+      "phone": "0422100005",
+      "email": "noah.davis@email.com"
+    },
+    "team_no_of_members": 3,
+    "team_members": [
+      {
+        "competitor_name": "Noah Davis",
+        "competitor_phone": "0422100005",
+        "event_type": "10 Km Run",
+        "entry_no": 1,
+        "starttime": "08:30:00",
+        "finishtime": "09:15:00",
+        "elapsedtime": "00:45:00"
+      },
+      {
+        "competitor_name": "James Wilson",
+        "competitor_phone": "0422100001",
+        "event_type": "10 Km Run",
+        "entry_no": 2,
+        "starttime": "08:30:00",
+        "finishtime": "09:18:00",
+        "elapsedtime": "00:48:00"
+      },
+      {
+        "competitor_name": "Emma Thompson",
+        "competitor_phone": "0422100002",
+        "event_type": "10 Km Run",
+        "entry_no": 3,
+        "starttime": "08:30:00",
+        "finishtime": "09:20:00",
+        "elapsedtime": "00:50:00"
+      }
+    ]
+  },
+  {
+    "_id": 3,
+    "carn_name": "RM Spring Series Caulfield 2024",
+    "carn_date": "05-Oct-2024",
+    "team_name": "Speedsters",
+    "team_leader": {
+      "name": "Liam Patel",
+      "phone": "0422100003",
+      "email": "liam.patel@email.com"
+    },
+    "team_no_of_members": 2,
+    "team_members": [
+      {
+        "competitor_name": "Liam Patel",
+        "competitor_phone": "0422100003",
+        "event_type": "5 Km Run",
+        "entry_no": 1,
+        "starttime": "09:00:00",
+        "finishtime": "09:25:00",
+        "elapsedtime": "00:25:00"
+      },
+      {
+        "competitor_name": "Sophie Nguyen",
+        "competitor_phone": "0422100004",
+        "event_type": "5 Km Run",
+        "entry_no": 2,
+        "starttime": "09:00:00",
+        "finishtime": "09:28:00",
+        "elapsedtime": "00:28:00"
+      }
+    ]
+  },
+  {
+    "_id": 4,
+    "carn_name": "RM Spring Series Caulfield 2024",
+    "carn_date": "05-Oct-2024",
+    "team_name": "Runnin Renegades",
+    "team_leader": {
+      "name": "Emma Thompson",
+      "phone": "0422100002",
+      "email": "emma.thompson@email.com"
+    },
+    "team_no_of_members": 2,
+    "team_members": [
+      {
+        "competitor_name": "Emma Thompson",
+        "competitor_phone": "0422100002",
+        "event_type": "10 Km Run",
+        "entry_no": 1,
+        "starttime": "08:30:00",
+        "finishtime": "09:15:00",
+        "elapsedtime": "00:45:00"
+      },
+      {
+        "competitor_name": "Noah Davis",
+        "competitor_phone": "0422100005",
+        "event_type": "10 Km Run",
+        "entry_no": 2,
+        "starttime": "08:30:00",
+        "finishtime": "09:18:00",
+        "elapsedtime": "00:48:00"
+      }
+    ]
+  },
+  {
+    "_id": 5,
+    "carn_name": "RM Summer Series Caulfield 2025",
+    "carn_date": "02-Feb-2025",
+    "team_name": "FastTrackers",
+    "team_leader": {
+      "name": "James Wilson",
+      "phone": "0422100001",
+      "email": "james.wilson@email.com"
+    },
+    "team_no_of_members": 1,
+    "team_members": [
+      {
+        "competitor_name": "James Wilson",
+        "competitor_phone": "0422100001",
+        "event_type": "5 Km Run",
+        "entry_no": 1,
+        "starttime": "08:30:00",
+        "finishtime": "08:55:00",
+        "elapsedtime": "00:25:00"
+      }
+    ]
+  }
+]
