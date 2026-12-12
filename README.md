@@ -23,7 +23,7 @@ erDiagram
   CHARITY ||--o{ ENTRY_CHARITY : receives
 ```
 
-`CARNIVAL`, `EVENT`, `EVENTTYPE` and `CHARITY` were supplied with the brief. The rest is mine.
+`CARNIVAL`, `EVENT`, `EVENTTYPE` and `CHARITY` hold the reference data ([`base.sql`](base.sql)). The assignment brief supplied these tables; this repo has its own rewrite, with made-up contact details.
 
 ## What it does
 
@@ -69,16 +69,16 @@ CI does the same, and fails if any script errors, if the JSON the SQL produces d
 | T5(c) repeated the same count subquery six times. | One grouped CTE and a window function. |
 | Competitor and team columns were all nullable. | Required columns are `NOT NULL`. |
 | The MongoDB script set a team's member count to a literal `2`. | `$inc`, plus a check that every count matches its member list. |
-| Student details, marker instructions, a 21 MB stray git mirror, and a recorded output file were committed. | Removed. CI produces the output on every run. |
+| Student details, marker instructions, the course's copyrighted schema file, a 21 MB stray git mirror, and a recorded output file were committed. | Removed. The reference tables are rewritten in `base.sql`, and CI produces the output on every run. |
 
 ## Layout
 
 ```
-rm-schema-insert.sql     supplied tables (carnival, event, eventtype, charity) and data
+base.sql                 reference tables (carnival, event, eventtype, charity) and data
 T1-rm-schema.sql … T6    the scripts above, run in order by run_all.sql
 export_teams.sql         writes the T6 JSON to a file
 data/teams.json          the team documents, loaded by the MongoDB script
 .github/workflows/ci.yml runs everything on Oracle 23 and MongoDB 7
 ```
 
-`rm-schema-insert.sql` was supplied by the Monash FIT database teaching team and isn't covered by this repo's licence. The test data in T2 was drafted with an LLM (Grok) and then corrected by hand.
+The test data in T2 was drafted with an LLM (Grok) and then corrected by hand.
