@@ -23,7 +23,7 @@ jobs:
         run: |
           docker exec oracle sqlplus -s rm/rm@localhost/FREEPDB1 @run_all.sql | tee run.log
           # Drops of objects that don't exist yet are expected on a fresh database.
-          if grep -E 'ORA-|SP2-|PLS-' run.log | grep -vE 'ORA-(00942|02289|02443)'; then
+          if grep -E 'ORA-|SP2-|PLS-' run.log | grep -vE 'ORA-00942'; then
             echo "::error::SQL errors in run.log"; exit 1
           fi
 

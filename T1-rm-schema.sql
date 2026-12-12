@@ -1,17 +1,4 @@
-/*****PLEASE ENTER YOUR DETAILS BELOW*****/
---T1-rm-schema.sql
-
---Student ID: 33413126
---Student Name: Cheuk Hin Chester Man
-
-/* Comments for your marker:
-
-
-
-
-*/
-
-/* drop table statements - do not remove*/
+-- T1: create COMPETITOR, ENTRY and TEAM from the logical model, then their foreign keys.
 
 DROP TABLE competitor CASCADE CONSTRAINTS PURGE;
 
@@ -19,23 +6,17 @@ DROP TABLE entry CASCADE CONSTRAINTS PURGE;
 
 DROP TABLE team CASCADE CONSTRAINTS PURGE;
 
-/* end of drop table statements*/
-
--- Task 1 Add Create table statements for the Missing TABLES below.
--- Ensure all column comments, and constraints (other than FK's)are included.
--- FK constraints are to be added at the end of this script
-
 -- COMPETITOR
 
 create table competitor (
    comp_no        numeric(5),
-   comp_fname     varchar(30),
-   comp_lname     varchar(30),
-   comp_gender    char(1),
-   comp_dob       date,
-   comp_email     varchar(50),
-   comp_unistatus char(1),
-   comp_phone     char(10),
+   comp_fname     varchar(30) not null,
+   comp_lname     varchar(30) not null,
+   comp_gender    char(1) not null,
+   comp_dob       date not null,
+   comp_email     varchar(50) not null,
+   comp_unistatus char(1) not null,
+   comp_phone     char(10) not null,
    constraint pk_competitor primary key ( comp_no ),
    constraint uk_comp_email unique ( comp_email ),
    constraint uk_comp_phone unique ( comp_phone ),
@@ -65,7 +46,6 @@ comment on column competitor.comp_unistatus is
 for No)';
 comment on column competitor.comp_phone is
    'Competitor phone number - unique for each competitor';
-
 
 --ENTRY
 
@@ -106,8 +86,8 @@ comment on column entry.char_id is
 
 create table team (
    team_id   numeric(3),
-   team_name varchar(30),
-   carn_date date,
+   team_name varchar(30) not null,
+   carn_date date not null,
    event_id  numeric(6),
    entry_no  numeric(5),
    CONSTRAINT pk_team PRIMARY KEY (team_id),

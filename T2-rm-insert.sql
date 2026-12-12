@@ -1,19 +1,5 @@
-/*****PLEASE ENTER YOUR DETAILS BELOW*****/
---T2-rm-insert.sql
-
---Student ID: 33413126
---Student Name: Cheuk Hin Chester Man
-
-/* Comments for your marker:
-
-I acknowledge the use of Grok https://grok.com/chat/b0951576-a64c-4b90-bdef-403c0381525a to generate the test data require for this task. 
-I used Grok to create the data (4 iterations).
-The output from this tool was modified by correcting the entry_starttime values to match EVENT.event_starttime.
-
-*/
-
--- Task 2 Load the COMPETITOR, ENTRY and TEAM tables with your own
--- test data following the data requirements expressed in the brief
+-- T2: test data for COMPETITOR, ENTRY and TEAM.
+-- Generated with an LLM (Grok), then hand-corrected so start times match EVENT.event_starttime.
 
 -- =======================================
 -- COMPETITOR
@@ -967,5 +953,14 @@ UPDATE ENTRY
 SET team_id = 5
 WHERE event_id = 7
   AND entry_no = 1;
+
+-- Each team's leader is its first-registered member.
+UPDATE team t
+SET (event_id, entry_no) = (
+  SELECT MIN(e.event_id) KEEP (DENSE_RANK FIRST ORDER BY e.event_id, e.entry_no),
+         MIN(e.entry_no) KEEP (DENSE_RANK FIRST ORDER BY e.event_id, e.entry_no)
+  FROM entry e
+  WHERE e.team_id = t.team_id
+);
 
 COMMIT;
